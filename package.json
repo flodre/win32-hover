@@ -1,0 +1,76 @@
+{
+  "name": "win32-hover",
+  "displayName": "Win32 Hover",
+  "description": "Offline Windows API documentation",
+  "version": "0.1.0",
+  "publisher": "FlorianDresler",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/flodre/win32-hover.git"
+  },
+  "keywords": [
+    "win32",
+    "windows",
+    "windows-api",
+    "documentation",
+    "hover",
+    "cpp",
+    "c"
+  ],
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:c",
+    "onLanguage:cpp"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Win32 Hover",
+      "properties": {
+        "win32-hover.detailLevel": {
+          "type": "string",
+          "enum": [
+            "compact",
+            "standard",
+            "detailed"
+          ],
+          "default": "standard",
+          "enumDescriptions": [
+            "Show concise documentation.",
+            "Show standard API documentation.",
+            "Show complete documentation, including remarks."
+          ],
+          "description": "Controls the amount of documentation displayed in hovers."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.146.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}

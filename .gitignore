@@ -1,3 +1,23 @@
+# Node.js
+node_modules/
+
+# TypeScript build output
+out/
+*.tsbuildinfo
+
+# Extension testing
+.vscode-test/
+
+# Python
 .venv/
 __pycache__/
 *.pyc
+
+# Generated documentation database
+data/sdk-api.json
+
+# Analysis results
+type_analysis.txt
+
+# Extension packages
+*.vsix
